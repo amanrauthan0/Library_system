@@ -9,7 +9,7 @@ if (!isset($_SESSION['student'])) {
 
 $student_id = $_SESSION['student']['id'];
 
-// Refresh student info
+//student info
 $stmt = $conn->prepare("SELECT * FROM students WHERE id = ?");
 $stmt->bind_param("i", $student_id);
 $stmt->execute();
@@ -18,7 +18,7 @@ if (!$student) { session_destroy(); header("Location: login.php"); exit; }
 unset($student['password']);
 $_SESSION['student'] = $student;
 
-// Fetch borrowed books
+//borrowed books
 $borrowed_stmt = $conn->prepare("
     SELECT b.title, b.author, bb.borrow_date, bb.due_date, bb.status
     FROM borrowed_books bb
@@ -71,7 +71,8 @@ $borrowed_result = $borrowed_stmt->get_result();
             <?php endforeach; ?>
         </div>
 
-        <h3>📚 My Borrowed Books</h3>
+        <div class="bookinfo">
+             <h3>My Borrowed Books</h3>
         <?php if ($borrowed_result->num_rows > 0): ?>
             <table class="books-table">
                 <thead>
@@ -99,6 +100,8 @@ $borrowed_result = $borrowed_stmt->get_result();
         <?php else: ?>
             <p>You haven't borrowed any books yet. Visit the library to borrow books!</p>
         <?php endif; ?>
+        </div>
+       
 
         <a class="btn-secondary" href="logout.php">Log Out</a>
     </div>

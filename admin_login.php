@@ -2,7 +2,6 @@
 session_start();
 include('db.php');
 
-// If already logged in, redirect to dashboard
 if (isset($_SESSION['admin_id'])) {
     header("Location: admin_dashboard.php");
     exit;
@@ -52,8 +51,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body>
   <div class="login-container">
     <div class="login-header">
-      <h1>🔐 Admin Login</h1>
-      <p>PGGC-11 Library Management System</p>
+      <h1>Admin Login</h1>
+      
     </div>
 
     <?php if ($error): ?>

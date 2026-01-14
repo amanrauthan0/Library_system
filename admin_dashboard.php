@@ -57,7 +57,7 @@ $students = $conn->query("SELECT id, first_name, last_name, email FROM students 
 </head>
 <body>
   <header>
-    <h1>📚 Library Admin</h1>
+    <h1>Library Admin</h1>
     <a href="logout.php" class="btn">Logout</a>
   </header>
 
